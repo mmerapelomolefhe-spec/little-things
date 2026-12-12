@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e49ac7;
+  color: #0e0e0e;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+button {
+  padding: 10px 12px;
+  border: 1px solid #f8eb5a;
+  border-radius: 8px;
+  background: #e85ecf;
+  color: rgb(245, 245, 245);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #683f83;
+  outline-offset: 3px;
+}
+
+#tickets,
+#activity {
+  padding: 0;
+  list-style: none;
+}
+
+#tickets {
+  padding-right: 10px;
+}
+
+.ticket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1.5px dashed #c5419d;
+  border-radius: 10px;
+  background: #eddee9;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 600ms ease-out;
+}
+
+.ticket span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticket.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+#activity li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e4d8e8;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket {
+    transition: none;
+  }
+}
